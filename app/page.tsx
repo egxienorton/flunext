@@ -1,103 +1,177 @@
-import Image from "next/image";
 
+
+import {
+  Heading,
+  Text,
+  Button,
+  Column,
+  Badge,
+  Logo,
+  Line,
+  LetterFx,
+  CodeBlock,
+  Row,
+  Background,
+  OgCard,
+  CursorCard,
+  Card,
+  IconButton,
+  SmartLink,
+  Kbar,
+} from "@once-ui-system/core";
+const kbarItems = [
+  {
+    id: 'home',
+    name: 'Home',
+    section: 'Navigation',
+    shortcut: ['H'],
+    keywords: 'home main start',
+    href: '/',
+    icon: 'home'
+  },
+  {
+    id: 'docs',
+    name: 'Documentation',
+    section: 'Navigation',
+    shortcut: ['D'],
+    keywords: 'docs guide help',
+    href: '/docs',
+    icon: 'document'
+  }
+];
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <Background
+      fill
+      // height={16}
+      gradient={{
+        display: true,
+        opacity: 100,
+        x: 50,
+        y: 0,
+        colorStart: "brand-background-strong",
+        colorEnd: "accent-background-weak"
+      }}
+    >
+      <Column fillWidth center padding="l" style={{ minHeight: "100vh" }}>
+        <main style={{ minHeight: "100svh", background: "var(--surface)" }}>
+          {/* Header / Nav */}
+          <header
+            style={{
+              maxWidth: 1120,
+              margin: "0 auto",
+              padding: "1.25rem 1rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <Kbar items={kbarItems}>
+              <Button prefixIcon="command">Search</Button>
+            </Kbar>
+          </header>
+
+          <Line />
+
+          {/* Hero */}
+          <section
+            style={{
+              maxWidth: 1120,
+              margin: "0 auto",
+              padding: "4rem 1rem 3rem",
+              display: "grid",
+              gap: "2rem",
+            }}
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+            <Heading>We build reliable software, fast.</Heading>
+            <p style={{ maxWidth: 720, lineHeight: 1.6, opacity: 0.9 }}>
+              Kyfton.tech helps startups and teams ship production-grade products—AI features, cloud
+              platforms, and modern frontends—without the drag.
+            </p>
+
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <SmartLink href="#contact">
+                <Button>Get a proposal</Button>
+              </SmartLink>
+              <SmartLink href="#work">
+                <Button>See our work</Button>
+              </SmartLink>
+            </div>
+          </section>
+
+          <Line />
+
+          {/* Services */}
+          <section id="services" style={{ maxWidth: 1120, margin: "0 auto", padding: "3rem 1rem" }}>
+            <Heading>What we do</Heading>
+
+            <div
+              style={{
+                marginTop: "1.25rem",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: "1rem",
+              }}
+            >
+              <Card>
+                <div style={{ padding: "1rem" }}>
+                  <Heading>AI & Automation</Heading>
+                  <p style={{ marginTop: "0.5rem", opacity: 0.9 }}>
+                    Integrate LLMs, RAG, and workflow automations that actually move KPIs.
+                  </p>
+                </div>
+              </Card>
+
+              <Card>
+                <div style={{ padding: "1rem" }}>
+                  <Heading>Cloud & Platforms</Heading>
+                  <p style={{ marginTop: "0.5rem", opacity: 0.9 }}>
+                    Well-architected services on AWS/GCP with observability and cost control.
+                  </p>
+                </div>
+              </Card>
+
+              <Card>
+                <div style={{ padding: "1rem" }}>
+                  <Heading>Product Engineering</Heading>
+                  <p style={{ marginTop: "0.5rem", opacity: 0.9 }}>
+                    Frontend + backend squads that ship continuously with high quality.
+                  </p>
+                </div>
+              </Card>
+            </div>
+          </section>
+
+          <Line />
+
+
+
+          {/* Footer */}
+          <footer
+            style={{
+              maxWidth: 1120,
+              margin: "0 auto",
+              padding: "1.5rem 1rem 3rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              opacity: 0.85,
+            }}
+          >
+            <span>© {new Date().getFullYear()} Kyfton Technologies</span>
+            <div style={{ display: "flex", gap: "0.75rem" }}>
+              <SmartLink href="https://x.com/kyfton" target="_blank" rel="noreferrer">
+                X/Twitter
+              </SmartLink>
+              <SmartLink href="https://www.linkedin.com/company/kyfton" target="_blank" rel="noreferrer">
+                LinkedIn
+              </SmartLink>
+              <SmartLink href="/privacy">Privacy</SmartLink>
+            </div>
+          </footer>
+        </main>
+      </Column>
+    </Background>
   );
 }
